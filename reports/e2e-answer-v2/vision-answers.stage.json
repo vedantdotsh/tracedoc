@@ -1,0 +1,17 @@
+{
+  "status": "completed",
+  "planned_requests": 459,
+  "estimates_usd": [
+    2.1026168999999997,
+    0.19438279999999997
+  ],
+  "wall_seconds": 54.98942779999925,
+  "unconfirmed_source_rows": [
+    898
+  ],
+  "unconfirmed_cost_upper_bound_usd": 0.03,
+  "previous_checkpoint_span_seconds": 514.002760887146,
+  "previous_first_checkpoint_utc": "2026-11-29T00:33:53.869605+00:00",
+  "previous_last_checkpoint_utc": "2026-11-29T00:42:27.872366+00:00",
+  "unconfirmed_context_token_cap": 256000
+}

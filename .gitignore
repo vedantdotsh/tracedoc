@@ -17,10 +17,15 @@ reports/*
 !reports/corpus-audit-v1/
 !reports/corpus-audit-ocr-v1/
 !reports/corpus-audit-openai-v1/
+!reports/e2e-answer-v1/
+!reports/e2e-answer-v2/
+!reports/baseline-eligible.json
 notebooks/
 docs/*
 !docs/WORKSPACE.md
 !docs/EVALUATION.md
+!docs/E2E_EVALUATION.md
+!docs/third-party/
 scripts/build_*.py
 scripts/export_cookbook.py
 scripts/make_comparison_notebooks.py

@@ -1,0 +1,80 @@
+{
+  "eligible_sha256": "fdfe6d679f27957e921afafad2fe46e5b38b931f1594ed6f18527a22285fd331",
+  "seed": "tracedoc-e2e-20261129",
+  "strata": {
+    "unanswerable": [
+      9,
+      117,
+      215,
+      271,
+      314,
+      475,
+      481,
+      569,
+      645,
+      669,
+      812,
+      991
+    ],
+    "single/Int": [
+      299,
+      448,
+      484
+    ],
+    "single/Float": [
+      456,
+      927,
+      976
+    ],
+    "single/Str": [
+      387,
+      989,
+      1028
+    ],
+    "single/List": [
+      54,
+      275,
+      845
+    ],
+    "multi_2_to_5/Int": [
+      515,
+      522,
+      582,
+      648,
+      662
+    ],
+    "multi_2_to_5/Float": [
+      352,
+      457,
+      460,
+      1009,
+      1044
+    ],
+    "multi_2_to_5/Str": [
+      71,
+      203,
+      763,
+      957,
+      998
+    ],
+    "multi_2_to_5/List": [
+      74,
+      485,
+      869,
+      952,
+      992
+    ],
+    "multi_over_5/Int": [
+      35
+    ],
+    "multi_over_5/Float": [
+      673
+    ],
+    "multi_over_5/Str": [
+      649
+    ],
+    "multi_over_5/List": [
+      609
+    ]
+  }
+}

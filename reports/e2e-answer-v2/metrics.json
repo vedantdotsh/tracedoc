@@ -1,0 +1,2577 @@
+{
+  "phases": {
+    "baseline": {
+      "overall": {
+        "questions": 1052,
+        "documents": 135,
+        "answerable": 837,
+        "answerable_full_credit": 210,
+        "status_counts": {
+          "answered": 637,
+          "invalid": 94,
+          "abstained": 321
+        },
+        "unanswerable_refused": 93,
+        "failed_extractions": 0,
+        "extracted_refusals": 323,
+        "any_page_count": 639,
+        "all_pages_count": 460,
+        "rates": {
+          "benchmark_score": {
+            "rate": 0.3075431899252714,
+            "ci95": [
+              0.27594528563730364,
+              0.3388327217622465
+            ]
+          },
+          "benchmark_f1": {
+            "rate": 0.2934325134401121,
+            "ci95": [
+              0.2595140507079772,
+              0.32793513526583373
+            ]
+          },
+          "answerable_score": {
+            "rate": 0.27450138354075004,
+            "ci95": [
+              0.2418448064409131,
+              0.3069212009625009
+            ]
+          },
+          "answerable_full_credit": {
+            "rate": 0.25089605734767023,
+            "ci95": [
+              0.2178702570379437,
+              0.28356567166540114
+            ]
+          },
+          "refusal_rate": {
+            "rate": 0.3051330798479088,
+            "ci95": [
+              0.27099176517037715,
+              0.3414237767635065
+            ]
+          },
+          "unanswerable_abstention": {
+            "rate": 0.4325581395348837,
+            "ci95": [
+              0.3523809523809524,
+              0.514566676185037
+            ]
+          },
+          "always_abstain_score": {
+            "rate": 0.20437262357414449,
+            "ci95": [
+              0.17990586159178337,
+              0.22769990348870459
+            ]
+          },
+          "any_page_at_5": {
+            "rate": 0.7634408602150538,
+            "ci95": [
+              0.7216851995796807,
+              0.8014534562597219
+            ]
+          },
+          "all_pages_at_5": {
+            "rate": 0.5495818399044206,
+            "ci95": [
+              0.5045677914169701,
+              0.5945385440483658
+            ]
+          }
+        },
+        "latency_ms": {
+          "p50": 2463.8195,
+          "p95": 4410.6867999999995
+        }
+      },
+      "breakdown": {
+        "single": {
+          "questions": 483,
+          "documents": 132,
+          "answerable": 483,
+          "answerable_full_credit": 155,
+          "status_counts": {
+            "answered": 331,
+            "abstained": 120,
+            "invalid": 32
+          },
+          "unanswerable_refused": 0,
+          "failed_extractions": 0,
+          "extracted_refusals": 120,
+          "any_page_count": 353,
+          "all_pages_count": 353,
+          "rates": {
+            "benchmark_score": {
+              "rate": 0.3523688362786701,
+              "ci95": [
+                0.30292956683434513,
+                0.3985786050594613
+              ]
+            },
+            "benchmark_f1": {
+              "rate": 0.40235023149550275,
+              "ci95": [
+                0.34965913445188257,
+                0.45077479815516214
+              ]
+            },
+            "answerable_score": {
+              "rate": 0.3523688362786701,
+              "ci95": [
+                0.30292956683434513,
+                0.3985786050594613
+              ]
+            },
+            "answerable_full_credit": {
+              "rate": 0.32091097308488614,
+              "ci95": [
+                0.2740023928316872,
+                0.366144567577201
+              ]
+            },
+            "refusal_rate": {
+              "rate": 0.2484472049689441,
+              "ci95": [
+                0.2004308071438964,
+                0.2980991813507498
+              ]
+            },
+            "unanswerable_abstention": {
+              "rate": null,
+              "ci95": null
+            },
+            "always_abstain_score": {
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "any_page_at_5": {
+              "rate": 0.7308488612836439,
+              "ci95": [
+                0.6804342223218287,
+                0.7809981921487602
+              ]
+            },
+            "all_pages_at_5": {
+              "rate": 0.7308488612836439,
+              "ci95": [
+                0.6804342223218287,
+                0.7809981921487602
+              ]
+            }
+          },
+          "latency_ms": {
+            "p50": 2458.671,
+            "p95": 4546.3821
+          }
+        },
+        "gold_pages/all": {
+          "questions": 460,
+          "documents": 128,
+          "answerable": 460,
+          "answerable_full_credit": 176,
+          "status_counts": {
+            "answered": 353,
+            "invalid": 44,
+            "abstained": 63
+          },
+          "unanswerable_refused": 0,
+          "failed_extractions": 0,
+          "extracted_refusals": 63,
+          "any_page_count": 460,
+          "all_pages_count": 460,
+          "rates": {
+            "benchmark_score": {
+              "rate": 0.41606330632232247,
+              "ci95": [
+                0.36296252640621757,
+                0.46434817919721716
+              ]
+            },
+            "benchmark_f1": {
+              "rate": 0.44664905696211976,
+              "ci95": [
+                0.3920944099250266,
+                0.49525585633141683
+              ]
+            },
+            "answerable_score": {
+              "rate": 0.41606330632232247,
+              "ci95": [
+                0.36296252640621757,
+                0.46434817919721716
+              ]
+            },
+            "answerable_full_credit": {
+              "rate": 0.3826086956521739,
+              "ci95": [
+                0.331948155578861,
+                0.43187426713569976
+              ]
+            },
+            "refusal_rate": {
+              "rate": 0.13695652173913042,
+              "ci95": [
+                0.10284463894967177,
+                0.17609654731457797
+              ]
+            },
+            "unanswerable_abstention": {
+              "rate": null,
+              "ci95": null
+            },
+            "always_abstain_score": {
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "any_page_at_5": {
+              "rate": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "all_pages_at_5": {
+              "rate": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ]
+            }
+          },
+          "latency_ms": {
+            "p50": 2456.2995,
+            "p95": 4545.11645
+          }
+        },
+        "Chart": {
+          "questions": 176,
+          "documents": 61,
+          "answerable": 176,
+          "answerable_full_credit": 39,
+          "status_counts": {
+            "answered": 121,
+            "abstained": 45,
+            "invalid": 10
+          },
+          "unanswerable_refused": 0,
+          "failed_extractions": 0,
+          "extracted_refusals": 45,
+          "any_page_count": 147,
+          "all_pages_count": 113,
+          "rates": {
+            "benchmark_score": {
+              "rate": 0.24014362373737372,
+              "ci95": [
+                0.17224789383174097,
+                0.31021911057692303
+              ]
+            },
+            "benchmark_f1": {
+              "rate": 0.2753438291711907,
+              "ci95": [
+                0.19981674890350876,
+                0.3502560026644866
+              ]
+            },
+            "answerable_score": {
+              "rate": 0.24014362373737372,
+              "ci95": [
+                0.17224789383174097,
+                0.31021911057692303
+              ]
+            },
+            "answerable_full_credit": {
+              "rate": 0.2215909090909091,
+              "ci95": [
+                0.15789473684210525,
+                0.2893434410900347
+              ]
+            },
+            "refusal_rate": {
+              "rate": 0.2556818181818182,
+              "ci95": [
+                0.18902100271002711,
+                0.3333333333333333
+              ]
+            },
+            "unanswerable_abstention": {
+              "rate": null,
+              "ci95": null
+            },
+            "always_abstain_score": {
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "any_page_at_5": {
+              "rate": 0.8352272727272727,
+              "ci95": [
+                0.747185934750237,
+                0.9079772230449192
+              ]
+            },
+            "all_pages_at_5": {
+              "rate": 0.6420454545454546,
+              "ci95": [
+                0.5439624270863884,
+                0.7361980044495382
+              ]
+            }
+          },
+          "latency_ms": {
+            "p50": 2360.407,
+            "p95": 4007.8914999999997
+          }
+        },
+        "multi": {
+          "questions": 354,
+          "documents": 123,
+          "answerable": 354,
+          "answerable_full_credit": 55,
+          "status_counts": {
+            "answered": 195,
+            "invalid": 51,
+            "abstained": 108
+          },
+          "unanswerable_refused": 0,
+          "failed_extractions": 0,
+          "extracted_refusals": 110,
+          "any_page_count": 286,
+          "all_pages_count": 107,
+          "rates": {
+            "benchmark_score": {
+              "rate": 0.16825850311019802,
+              "ci95": [
+                0.12917480416988478,
+                0.20819328305425447
+              ]
+            },
+            "benchmark_f1": {
+              "rate": 0.19920906388297693,
+              "ci95": [
+                0.1551267479013921,
+                0.24518781096154907
+              ]
+            },
+            "answerable_score": {
+              "rate": 0.16825850311019802,
+              "ci95": [
+                0.12917480416988478,
+                0.20819328305425447
+              ]
+            },
+            "answerable_full_credit": {
+              "rate": 0.1553672316384181,
+              "ci95": [
+                0.11527557000166076,
+                0.19596959733787633
+              ]
+            },
+            "refusal_rate": {
+              "rate": 0.3050847457627119,
+              "ci95": [
+                0.2532919187206384,
+                0.36207623014335527
+              ]
+            },
+            "unanswerable_abstention": {
+              "rate": null,
+              "ci95": null
+            },
+            "always_abstain_score": {
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "any_page_at_5": {
+              "rate": 0.807909604519774,
+              "ci95": [
+                0.7564311654561205,
+                0.8575418994413407
+              ]
+            },
+            "all_pages_at_5": {
+              "rate": 0.3022598870056497,
+              "ci95": [
+                0.23893370289350702,
+                0.36811984234511635
+              ]
+            }
+          },
+          "latency_ms": {
+            "p50": 2528.455,
+            "p95": 4315.295599999995
+          }
+        },
+        "multi_2_to_5": {
+          "questions": 319,
+          "documents": 120,
+          "answerable": 319,
+          "answerable_full_credit": 52,
+          "status_counts": {
+            "answered": 181,
+            "invalid": 46,
+            "abstained": 92
+          },
+          "unanswerable_refused": 0,
+          "failed_extractions": 0,
+          "extracted_refusals": 94,
+          "any_page_count": 260,
+          "all_pages_count": 107,
+          "rates": {
+            "benchmark_score": {
+              "rate": 0.17731507868655205,
+              "ci95": [
+                0.13596069845031197,
+                0.22352683002403564
+              ]
+            },
+            "benchmark_f1": {
+              "rate": 0.20795408125371362,
+              "ci95": [
+                0.16142511462436468,
+                0.25787801358123025
+              ]
+            },
+            "answerable_score": {
+              "rate": 0.17731507868655205,
+              "ci95": [
+                0.13596069845031197,
+                0.22352683002403564
+              ]
+            },
+            "answerable_full_credit": {
+              "rate": 0.16300940438871472,
+              "ci95": [
+                0.12091330489899887,
+                0.20909239453357098
+              ]
+            },
+            "refusal_rate": {
+              "rate": 0.2884012539184953,
+              "ci95": [
+                0.23001363423617752,
+                0.3516819571865443
+              ]
+            },
+            "unanswerable_abstention": {
+              "rate": null,
+              "ci95": null
+            },
+            "always_abstain_score": {
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "any_page_at_5": {
+              "rate": 0.8150470219435737,
+              "ci95": [
+                0.7623456790123457,
+                0.8662474779443763
+              ]
+            },
+            "all_pages_at_5": {
+              "rate": 0.335423197492163,
+              "ci95": [
+                0.270438202937742,
+                0.40730054978037367
+              ]
+            }
+          },
+          "latency_ms": {
+            "p50": 2559.426,
+            "p95": 4526.6489
+          }
+        },
+        "Table": {
+          "questions": 212,
+          "documents": 81,
+          "answerable": 212,
+          "answerable_full_credit": 67,
+          "status_counts": {
+            "answered": 134,
+            "invalid": 37,
+            "abstained": 41
+          },
+          "unanswerable_refused": 0,
+          "failed_extractions": 0,
+          "extracted_refusals": 43,
+          "any_page_count": 175,
+          "all_pages_count": 115,
+          "rates": {
+            "benchmark_score": {
+              "rate": 0.3331334545957188,
+              "ci95": [
+                0.2705170173767311,
+                0.39700739833936544
+              ]
+            },
+            "benchmark_f1": {
+              "rate": 0.3707311935658393,
+              "ci95": [
+                0.30522546415644713,
+                0.4367333192882885
+              ]
+            },
+            "answerable_score": {
+              "rate": 0.3331334545957188,
+              "ci95": [
+                0.2705170173767311,
+                0.39700739833936544
+              ]
+            },
+            "answerable_full_credit": {
+              "rate": 0.3160377358490566,
+              "ci95": [
+                0.2535821371610845,
+                0.3801210773412404
+              ]
+            },
+            "refusal_rate": {
+              "rate": 0.19339622641509435,
+              "ci95": [
+                0.11044158361018827,
+                0.2727272727272727
+              ]
+            },
+            "unanswerable_abstention": {
+              "rate": null,
+              "ci95": null
+            },
+            "always_abstain_score": {
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "any_page_at_5": {
+              "rate": 0.8254716981132075,
+              "ci95": [
+                0.7410560932388223,
+                0.9107988696510272
+              ]
+            },
+            "all_pages_at_5": {
+              "rate": 0.5424528301886793,
+              "ci95": [
+                0.45642425565989664,
+                0.6358986175115207
+              ]
+            }
+          },
+          "latency_ms": {
+            "p50": 2605.6445,
+            "p95": 4746.103099999999
+          }
+        },
+        "Pure-text (Plain-text)": {
+          "questions": 293,
+          "documents": 99,
+          "answerable": 293,
+          "answerable_full_credit": 81,
+          "status_counts": {
+            "invalid": 36,
+            "abstained": 62,
+            "answered": 195
+          },
+          "unanswerable_refused": 0,
+          "failed_extractions": 0,
+          "extracted_refusals": 63,
+          "any_page_count": 225,
+          "all_pages_count": 155,
+          "rates": {
+            "benchmark_score": {
+              "rate": 0.3087712689792885,
+              "ci95": [
+                0.24967563236631238,
+                0.371783583702853
+              ]
+            },
+            "benchmark_f1": {
+              "rate": 0.345965513617329,
+              "ci95": [
+                0.28145355555363544,
+                0.4097909060787262
+              ]
+            },
+            "answerable_score": {
+              "rate": 0.3087712689792885,
+              "ci95": [
+                0.24967563236631238,
+                0.371783583702853
+              ]
+            },
+            "answerable_full_credit": {
+              "rate": 0.2764505119453925,
+              "ci95": [
+                0.2184191102660699,
+                0.33583961261652895
+              ]
+            },
+            "refusal_rate": {
+              "rate": 0.21160409556313994,
+              "ci95": [
+                0.15208755995646858,
+                0.27369029008163975
+              ]
+            },
+            "unanswerable_abstention": {
+              "rate": null,
+              "ci95": null
+            },
+            "always_abstain_score": {
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "any_page_at_5": {
+              "rate": 0.7679180887372014,
+              "ci95": [
+                0.7022021051571313,
+                0.8295907430496314
+              ]
+            },
+            "all_pages_at_5": {
+              "rate": 0.5290102389078498,
+              "ci95": [
+                0.46502525252525256,
+                0.5979173707333558
+              ]
+            }
+          },
+          "latency_ms": {
+            "p50": 2618.551,
+            "p95": 5021.647599999996
+          }
+        },
+        "multi_over_5": {
+          "questions": 35,
+          "documents": 29,
+          "answerable": 35,
+          "answerable_full_credit": 3,
+          "status_counts": {
+            "answered": 14,
+            "invalid": 5,
+            "abstained": 16
+          },
+          "unanswerable_refused": 0,
+          "failed_extractions": 0,
+          "extracted_refusals": 16,
+          "any_page_count": 26,
+          "all_pages_count": 0,
+          "rates": {
+            "benchmark_score": {
+              "rate": 0.08571428571428572,
+              "ci95": [
+                0.0,
+                0.2
+              ]
+            },
+            "benchmark_f1": {
+              "rate": 0.1111111111111111,
+              "ci95": [
+                0.0,
+                0.24561403508771928
+              ]
+            },
+            "answerable_score": {
+              "rate": 0.08571428571428572,
+              "ci95": [
+                0.0,
+                0.2
+              ]
+            },
+            "answerable_full_credit": {
+              "rate": 0.08571428571428572,
+              "ci95": [
+                0.0,
+                0.2
+              ]
+            },
+            "refusal_rate": {
+              "rate": 0.45714285714285713,
+              "ci95": [
+                0.28125,
+                0.6176470588235294
+              ]
+            },
+            "unanswerable_abstention": {
+              "rate": null,
+              "ci95": null
+            },
+            "always_abstain_score": {
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "any_page_at_5": {
+              "rate": 0.7428571428571429,
+              "ci95": [
+                0.5714285714285714,
+                0.9090909090909091
+              ]
+            },
+            "all_pages_at_5": {
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "latency_ms": {
+            "p50": 2436.593,
+            "p95": 3307.8034999999986
+          }
+        },
+        "gold_pages/partial": {
+          "questions": 179,
+          "documents": 94,
+          "answerable": 179,
+          "answerable_full_credit": 19,
+          "status_counts": {
+            "answered": 100,
+            "abstained": 46,
+            "invalid": 33
+          },
+          "unanswerable_refused": 0,
+          "failed_extractions": 0,
+          "extracted_refusals": 47,
+          "any_page_count": 179,
+          "all_pages_count": 0,
+          "rates": {
+            "benchmark_score": {
+              "rate": 0.10970035551041138,
+              "ci95": [
+                0.06537282941777324,
+                0.15677812831658974
+              ]
+            },
+            "benchmark_f1": {
+              "rate": 0.12627886582870507,
+              "ci95": [
+                0.07555057064147973,
+                0.17901298921941122
+              ]
+            },
+            "answerable_score": {
+              "rate": 0.10970035551041138,
+              "ci95": [
+                0.06537282941777324,
+                0.15677812831658974
+              ]
+            },
+            "answerable_full_credit": {
+              "rate": 0.10614525139664804,
+              "ci95": [
+                0.06179775280898876,
+                0.15433201058201051
+              ]
+            },
+            "refusal_rate": {
+              "rate": 0.2569832402234637,
+              "ci95": [
+                0.19526266416510318,
+                0.32193864608248157
+              ]
+            },
+            "unanswerable_abstention": {
+              "rate": null,
+              "ci95": null
+            },
+            "always_abstain_score": {
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "any_page_at_5": {
+              "rate": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "all_pages_at_5": {
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "latency_ms": {
+            "p50": 2634.345,
+            "p95": 4878.297500000001
+          }
+        },
+        "Generalized-text (Layout)": {
+          "questions": 116,
+          "documents": 58,
+          "answerable": 116,
+          "answerable_full_credit": 30,
+          "status_counts": {
+            "answered": 74,
+            "invalid": 14,
+            "abstained": 28
+          },
+          "unanswerable_refused": 0,
+          "failed_extractions": 0,
+          "extracted_refusals": 28,
+          "any_page_count": 90,
+          "all_pages_count": 57,
+          "rates": {
+            "benchmark_score": {
+              "rate": 0.2664917541229385,
+              "ci95": [
+                0.17885452961672474,
+                0.3568840579710145
+              ]
+            },
+            "benchmark_f1": {
+              "rate": 0.3030690537084399,
+              "ci95": [
+                0.20528508545093035,
+                0.39632093424272286
+              ]
+            },
+            "answerable_score": {
+              "rate": 0.2664917541229385,
+              "ci95": [
+                0.17885452961672474,
+                0.3568840579710145
+              ]
+            },
+            "answerable_full_credit": {
+              "rate": 0.25862068965517243,
+              "ci95": [
+                0.17091666666666666,
+                0.34712540424002863
+              ]
+            },
+            "refusal_rate": {
+              "rate": 0.2413793103448276,
+              "ci95": [
+                0.15517241379310345,
+                0.3333333333333333
+              ]
+            },
+            "unanswerable_abstention": {
+              "rate": null,
+              "ci95": null
+            },
+            "always_abstain_score": {
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "any_page_at_5": {
+              "rate": 0.7758620689655172,
+              "ci95": [
+                0.6944100660066006,
+                0.8500116822429906
+              ]
+            },
+            "all_pages_at_5": {
+              "rate": 0.49137931034482757,
+              "ci95": [
+                0.39213554987212274,
+                0.5859525240384614
+              ]
+            }
+          },
+          "latency_ms": {
+            "p50": 2309.9755,
+            "p95": 3637.7737500000003
+          }
+        },
+        "unanswerable": {
+          "questions": 215,
+          "documents": 102,
+          "answerable": 0,
+          "answerable_full_credit": 0,
+          "status_counts": {
+            "abstained": 93,
+            "answered": 111,
+            "invalid": 11
+          },
+          "unanswerable_refused": 93,
+          "failed_extractions": 0,
+          "extracted_refusals": 93,
+          "any_page_count": 0,
+          "all_pages_count": 0,
+          "rates": {
+            "benchmark_score": {
+              "rate": 0.4361757105943152,
+              "ci95": [
+                0.3573235797212214,
+                0.5145591705302774
+              ]
+            },
+            "benchmark_f1": {
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "answerable_score": {
+              "rate": null,
+              "ci95": null
+            },
+            "answerable_full_credit": {
+              "rate": null,
+              "ci95": null
+            },
+            "refusal_rate": {
+              "rate": 0.4325581395348837,
+              "ci95": [
+                0.35203609221466364,
+                0.5110313126926019
+              ]
+            },
+            "unanswerable_abstention": {
+              "rate": 0.4325581395348837,
+              "ci95": [
+                0.35203609221466364,
+                0.5110313126926019
+              ]
+            },
+            "always_abstain_score": {
+              "rate": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "any_page_at_5": {
+              "rate": null,
+              "ci95": null
+            },
+            "all_pages_at_5": {
+              "rate": null,
+              "ci95": null
+            }
+          },
+          "latency_ms": {
+            "p50": 2374.679,
+            "p95": 3954.028199999996
+          }
+        },
+        "gold_pages/none": {
+          "questions": 198,
+          "documents": 94,
+          "answerable": 198,
+          "answerable_full_credit": 15,
+          "status_counts": {
+            "abstained": 119,
+            "answered": 73,
+            "invalid": 6
+          },
+          "unanswerable_refused": 0,
+          "failed_extractions": 0,
+          "extracted_refusals": 120,
+          "any_page_count": 0,
+          "all_pages_count": 0,
+          "rates": {
+            "benchmark_score": {
+              "rate": 0.09460693676250408,
+              "ci95": [
+                0.05439271125528237,
+                0.13987519785981836
+              ]
+            },
+            "benchmark_f1": {
+              "rate": 0.13574038752881018,
+              "ci95": [
+                0.07853742702622345,
+                0.19513628229937596
+              ]
+            },
+            "answerable_score": {
+              "rate": 0.09460693676250408,
+              "ci95": [
+                0.05439271125528237,
+                0.13987519785981836
+              ]
+            },
+            "answerable_full_credit": {
+              "rate": 0.07575757575757576,
+              "ci95": [
+                0.04244971049216332,
+                0.11112459546925559
+              ]
+            },
+            "refusal_rate": {
+              "rate": 0.601010101010101,
+              "ci95": [
+                0.5149855769230769,
+                0.6850178571428571
+              ]
+            },
+            "unanswerable_abstention": {
+              "rate": null,
+              "ci95": null
+            },
+            "always_abstain_score": {
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "any_page_at_5": {
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "all_pages_at_5": {
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "latency_ms": {
+            "p50": 2443.425,
+            "p95": 3880.727299999999
+          }
+        },
+        "Figure": {
+          "questions": 288,
+          "documents": 94,
+          "answerable": 288,
+          "answerable_full_credit": 42,
+          "status_counts": {
+            "abstained": 122,
+            "answered": 143,
+            "invalid": 23
+          },
+          "unanswerable_refused": 0,
+          "failed_extractions": 0,
+          "extracted_refusals": 122,
+          "any_page_count": 201,
+          "all_pages_count": 143,
+          "rates": {
+            "benchmark_score": {
+              "rate": 0.1638248262908589,
+              "ci95": [
+                0.11758786939108849,
+                0.21311430040051899
+              ]
+            },
+            "benchmark_f1": {
+              "rate": 0.20784823776108968,
+              "ci95": [
+                0.15069134917846924,
+                0.26707825367066856
+              ]
+            },
+            "answerable_score": {
+              "rate": 0.1638248262908589,
+              "ci95": [
+                0.11758786939108849,
+                0.21311430040051899
+              ]
+            },
+            "answerable_full_credit": {
+              "rate": 0.14583333333333334,
+              "ci95": [
+                0.1,
+                0.1948529411764706
+              ]
+            },
+            "refusal_rate": {
+              "rate": 0.4236111111111111,
+              "ci95": [
+                0.3630272974480547,
+                0.48658380430943127
+              ]
+            },
+            "unanswerable_abstention": {
+              "rate": null,
+              "ci95": null
+            },
+            "always_abstain_score": {
+              "rate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "any_page_at_5": {
+              "rate": 0.6979166666666666,
+              "ci95": [
+                0.6408144368858655,
+                0.7533795353572751
+              ]
+            },
+            "all_pages_at_5": {
+              "rate": 0.4965277777777778,
+              "ci95": [
+                0.4235648956184691,
+                0.5673764423397586
+              ]
+            }
+          },
+          "latency_ms": {
+            "p50": 2340.6955,
+            "p95": 3820.4711999999995
+          }
+        }
+      },
+      "wall_seconds": 469.12558300001547
+    },
+    "vision": {
+      "baseline": {
+        "questions": 459,
+        "documents": 118,
+        "answerable": 459,
+        "answerable_full_credit": 81,
+        "status_counts": {
+          "answered": 262,
+          "abstained": 164,
+          "invalid": 33
+        },
+        "unanswerable_refused": 0,
+        "failed_extractions": 0,
+        "extracted_refusals": 164,
+        "any_page_count": 345,
+        "all_pages_count": 255,
+        "rates": {
+          "benchmark_score": {
+            "rate": 0.19487326307090444,
+            "ci95": [
+              0.1517989115157705,
+              0.23707323764775556
+            ]
+          },
+          "benchmark_f1": {
+            "rate": 0.23725949005184385,
+            "ci95": [
+              0.187888666539353,
+              0.28430472322356753
+            ]
+          },
+          "answerable_score": {
+            "rate": 0.19487326307090444,
+            "ci95": [
+              0.1517989115157705,
+              0.23707323764775556
+            ]
+          },
+          "answerable_full_credit": {
+            "rate": 0.17647058823529413,
+            "ci95": [
+              0.1351306505620665,
+              0.21748646875512548
+            ]
+          },
+          "refusal_rate": {
+            "rate": 0.3572984749455338,
+            "ci95": [
+              0.30368091477093645,
+              0.41432062735472086
+            ]
+          },
+          "unanswerable_abstention": {
+            "rate": null,
+            "ci95": null
+          },
+          "always_abstain_score": {
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "any_page_at_5": {
+            "rate": 0.7516339869281046,
+            "ci95": [
+              0.6995515956207781,
+              0.7983802849633654
+            ]
+          },
+          "all_pages_at_5": {
+            "rate": 0.5555555555555556,
+            "ci95": [
+              0.49756824041966746,
+              0.6105489526177545
+            ]
+          }
+        },
+        "latency_ms": {
+          "p50": 2352.822,
+          "p95": 3918.1141999999995
+        }
+      },
+      "changed": {
+        "questions": 459,
+        "documents": 118,
+        "answerable": 459,
+        "answerable_full_credit": 137,
+        "status_counts": {
+          "answered": 366,
+          "invalid": 41,
+          "abstained": 52
+        },
+        "unanswerable_refused": 0,
+        "failed_extractions": 0,
+        "extracted_refusals": 53,
+        "any_page_count": 345,
+        "all_pages_count": 255,
+        "rates": {
+          "benchmark_score": {
+            "rate": 0.32542455933119163,
+            "ci95": [
+              0.27568228229729996,
+              0.37356337337915335
+            ]
+          },
+          "benchmark_f1": {
+            "rate": 0.3453638675907907,
+            "ci95": [
+              0.2960142490615455,
+              0.3943805212586246
+            ]
+          },
+          "answerable_score": {
+            "rate": 0.32542455933119163,
+            "ci95": [
+              0.27568228229729996,
+              0.37356337337915335
+            ]
+          },
+          "answerable_full_credit": {
+            "rate": 0.2984749455337691,
+            "ci95": [
+              0.24998556581986142,
+              0.3484067581978138
+            ]
+          },
+          "refusal_rate": {
+            "rate": 0.11328976034858387,
+            "ci95": [
+              0.08102215930181367,
+              0.1488900709219858
+            ]
+          },
+          "unanswerable_abstention": {
+            "rate": null,
+            "ci95": null
+          },
+          "always_abstain_score": {
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "any_page_at_5": {
+            "rate": 0.7516339869281046,
+            "ci95": [
+              0.6995515956207781,
+              0.7983802849633654
+            ]
+          },
+          "all_pages_at_5": {
+            "rate": 0.5555555555555556,
+            "ci95": [
+              0.49756824041966746,
+              0.6105489526177545
+            ]
+          }
+        },
+        "latency_ms": {
+          "p50": 8972.369,
+          "p95": 16521.7702
+        }
+      },
+      "by_evidence_type": {
+        "Pure-text (Plain-text)": {
+          "benchmark_score": {
+            "rate": 0.06098579782790309,
+            "ci95": [
+              0.020829586330935262,
+              0.11011984767025089
+            ]
+          },
+          "benchmark_f1": {
+            "rate": 0.044567319214784684,
+            "ci95": [
+              0.002605805854158304,
+              0.09801119074303909
+            ]
+          },
+          "answerable_score": {
+            "rate": 0.06098579782790309,
+            "ci95": [
+              0.020829586330935262,
+              0.11011984767025089
+            ]
+          },
+          "answerable_full_credit": {
+            "rate": 0.043859649122807015,
+            "ci95": [
+              0.009174311926605505,
+              0.08602614015572857
+            ]
+          },
+          "refusal_rate": {
+            "rate": -0.16666666666666669,
+            "ci95": [
+              -0.2330177993527508,
+              -0.10143405188162227
+            ]
+          },
+          "unanswerable_abstention": {
+            "rate": null,
+            "ci95": null
+          },
+          "always_abstain_score": {
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "any_page_at_5": {
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "all_pages_at_5": {
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "Table": {
+          "benchmark_score": {
+            "rate": 0.10416666666666666,
+            "ci95": [
+              0.0,
+              0.24709821428571382
+            ]
+          },
+          "benchmark_f1": {
+            "rate": 0.08597618091797135,
+            "ci95": [
+              -0.02597454269868061,
+              0.2417708393898869
+            ]
+          },
+          "answerable_score": {
+            "rate": 0.10416666666666666,
+            "ci95": [
+              0.0,
+              0.24709821428571382
+            ]
+          },
+          "answerable_full_credit": {
+            "rate": 0.07142857142857142,
+            "ci95": [
+              0.0,
+              0.19999999999999998
+            ]
+          },
+          "refusal_rate": {
+            "rate": -0.2142857142857143,
+            "ci95": [
+              -0.42872670807453417,
+              -0.05555555555555555
+            ]
+          },
+          "unanswerable_abstention": {
+            "rate": null,
+            "ci95": null
+          },
+          "always_abstain_score": {
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "any_page_at_5": {
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "all_pages_at_5": {
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "Chart": {
+          "benchmark_score": {
+            "rate": 0.09282078228343474,
+            "ci95": [
+              0.039405692028913565,
+              0.14600168903814678
+            ]
+          },
+          "benchmark_f1": {
+            "rate": 0.07141200195107134,
+            "ci95": [
+              0.01381327234826071,
+              0.12754939355850314
+            ]
+          },
+          "answerable_score": {
+            "rate": 0.09282078228343474,
+            "ci95": [
+              0.039405692028913565,
+              0.14600168903814678
+            ]
+          },
+          "answerable_full_credit": {
+            "rate": 0.09090909090909091,
+            "ci95": [
+              0.03870878631260024,
+              0.14609220092531383
+            ]
+          },
+          "refusal_rate": {
+            "rate": -0.17613636363636365,
+            "ci95": [
+              -0.2287621072525396,
+              -0.13067564229249015
+            ]
+          },
+          "unanswerable_abstention": {
+            "rate": null,
+            "ci95": null
+          },
+          "always_abstain_score": {
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "any_page_at_5": {
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "all_pages_at_5": {
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "Figure": {
+          "benchmark_score": {
+            "rate": 0.1548145392416226,
+            "ci95": [
+              0.10524942887225493,
+              0.20653632288271456
+            ]
+          },
+          "benchmark_f1": {
+            "rate": 0.1339325342067117,
+            "ci95": [
+              0.07929054642747267,
+              0.18977954840525282
+            ]
+          },
+          "answerable_score": {
+            "rate": 0.1548145392416226,
+            "ci95": [
+              0.10524942887225493,
+              0.20653632288271456
+            ]
+          },
+          "answerable_full_credit": {
+            "rate": 0.14236111111111108,
+            "ci95": [
+              0.09540215379437993,
+              0.19281162464985993
+            ]
+          },
+          "refusal_rate": {
+            "rate": -0.29166666666666663,
+            "ci95": [
+              -0.35070367907801414,
+              -0.23733157279583653
+            ]
+          },
+          "unanswerable_abstention": {
+            "rate": null,
+            "ci95": null
+          },
+          "always_abstain_score": {
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "any_page_at_5": {
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "all_pages_at_5": {
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "Generalized-text (Layout)": {
+          "benchmark_score": {
+            "rate": 0.0847457627118644,
+            "ci95": [
+              0.01694915254237289,
+              0.16400273224043682
+            ]
+          },
+          "benchmark_f1": {
+            "rate": 0.0643168575037692,
+            "ci95": [
+              -0.010066229062089857,
+              0.1507902101495996
+            ]
+          },
+          "answerable_score": {
+            "rate": 0.0847457627118644,
+            "ci95": [
+              0.01694915254237289,
+              0.16400273224043682
+            ]
+          },
+          "answerable_full_credit": {
+            "rate": 0.0847457627118644,
+            "ci95": [
+              0.01694915254237289,
+              0.1640027322404368
+            ]
+          },
+          "refusal_rate": {
+            "rate": -0.22033898305084745,
+            "ci95": [
+              -0.3462121212121212,
+              -0.103435598377282
+            ]
+          },
+          "unanswerable_abstention": {
+            "rate": null,
+            "ci95": null
+          },
+          "always_abstain_score": {
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "any_page_at_5": {
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "all_pages_at_5": {
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "paired_change": {
+        "benchmark_score": {
+          "rate": 0.1305512962602872,
+          "ci95": [
+            0.09206153560846925,
+            0.16968924998076068
+          ]
+        },
+        "benchmark_f1": {
+          "rate": 0.10810437753894683,
+          "ci95": [
+            0.06817759549392254,
+            0.15124540668485406
+          ]
+        },
+        "answerable_score": {
+          "rate": 0.1305512962602872,
+          "ci95": [
+            0.09206153560846925,
+            0.16968924998076068
+          ]
+        },
+        "answerable_full_credit": {
+          "rate": 0.12200435729847495,
+          "ci95": [
+            0.08332877461706786,
+            0.15964787792917534
+          ]
+        },
+        "refusal_rate": {
+          "rate": -0.24400871459694992,
+          "ci95": [
+            -0.2901116071428571,
+            -0.20043572984749455
+          ]
+        },
+        "unanswerable_abstention": {
+          "rate": null,
+          "ci95": null
+        },
+        "always_abstain_score": {
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "any_page_at_5": {
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "all_pages_at_5": {
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "score_gained": 72,
+      "score_lost": 11,
+      "any_gold_gained": 0,
+      "any_gold_lost": 0,
+      "all_gold_gained": 0,
+      "all_gold_lost": 0,
+      "wall_seconds": 122.54747379999026
+    },
+    "decomposed": {
+      "baseline": {
+        "questions": 354,
+        "documents": 123,
+        "answerable": 354,
+        "answerable_full_credit": 55,
+        "status_counts": {
+          "answered": 195,
+          "invalid": 51,
+          "abstained": 108
+        },
+        "unanswerable_refused": 0,
+        "failed_extractions": 0,
+        "extracted_refusals": 110,
+        "any_page_count": 286,
+        "all_pages_count": 107,
+        "rates": {
+          "benchmark_score": {
+            "rate": 0.16825850311019802,
+            "ci95": [
+              0.12917480416988478,
+              0.20819328305425447
+            ]
+          },
+          "benchmark_f1": {
+            "rate": 0.19920906388297693,
+            "ci95": [
+              0.1551267479013921,
+              0.24518781096154907
+            ]
+          },
+          "answerable_score": {
+            "rate": 0.16825850311019802,
+            "ci95": [
+              0.12917480416988478,
+              0.20819328305425447
+            ]
+          },
+          "answerable_full_credit": {
+            "rate": 0.1553672316384181,
+            "ci95": [
+              0.11527557000166076,
+              0.19596959733787633
+            ]
+          },
+          "refusal_rate": {
+            "rate": 0.3050847457627119,
+            "ci95": [
+              0.2532919187206384,
+              0.36207623014335527
+            ]
+          },
+          "unanswerable_abstention": {
+            "rate": null,
+            "ci95": null
+          },
+          "always_abstain_score": {
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "any_page_at_5": {
+            "rate": 0.807909604519774,
+            "ci95": [
+              0.7564311654561205,
+              0.8575418994413407
+            ]
+          },
+          "all_pages_at_5": {
+            "rate": 0.3022598870056497,
+            "ci95": [
+              0.23893370289350702,
+              0.36811984234511635
+            ]
+          }
+        },
+        "latency_ms": {
+          "p50": 2528.455,
+          "p95": 4315.295599999995
+        }
+      },
+      "changed": {
+        "questions": 354,
+        "documents": 123,
+        "answerable": 354,
+        "answerable_full_credit": 54,
+        "status_counts": {
+          "answered": 190,
+          "abstained": 117,
+          "invalid": 47
+        },
+        "unanswerable_refused": 0,
+        "failed_extractions": 0,
+        "extracted_refusals": 120,
+        "any_page_count": 273,
+        "all_pages_count": 96,
+        "rates": {
+          "benchmark_score": {
+            "rate": 0.16323653198653199,
+            "ci95": [
+              0.1219514749507623,
+              0.20652854990873729
+            ]
+          },
+          "benchmark_f1": {
+            "rate": 0.1965501099429671,
+            "ci95": [
+              0.14912340375297692,
+              0.24575915045679114
+            ]
+          },
+          "answerable_score": {
+            "rate": 0.16323653198653199,
+            "ci95": [
+              0.1219514749507623,
+              0.20652854990873729
+            ]
+          },
+          "answerable_full_credit": {
+            "rate": 0.15254237288135594,
+            "ci95": [
+              0.11209258184631751,
+              0.19553072625698323
+            ]
+          },
+          "refusal_rate": {
+            "rate": 0.3305084745762712,
+            "ci95": [
+              0.2744983707768822,
+              0.38802619485294115
+            ]
+          },
+          "unanswerable_abstention": {
+            "rate": null,
+            "ci95": null
+          },
+          "always_abstain_score": {
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "any_page_at_5": {
+            "rate": 0.7711864406779662,
+            "ci95": [
+              0.7225235849056604,
+              0.817422326028928
+            ]
+          },
+          "all_pages_at_5": {
+            "rate": 0.2711864406779661,
+            "ci95": [
+              0.2172589285714286,
+              0.32681699654900265
+            ]
+          }
+        },
+        "latency_ms": {
+          "p50": 5438.15,
+          "p95": 8345.370899999998
+        }
+      },
+      "by_evidence_type": {
+        "Pure-text (Plain-text)": {
+          "benchmark_score": {
+            "rate": -0.007518796992481203,
+            "ci95": [
+              -0.06108044627128598,
+              0.05263157894736842
+            ]
+          },
+          "benchmark_f1": {
+            "rate": -0.0010689786335436324,
+            "ci95": [
+              -0.06153028008308185,
+              0.06549009076259289
+            ]
+          },
+          "answerable_score": {
+            "rate": -0.007518796992481203,
+            "ci95": [
+              -0.06108044627128598,
+              0.05263157894736842
+            ]
+          },
+          "answerable_full_credit": {
+            "rate": -0.007518796992481203,
+            "ci95": [
+              -0.06108044627128598,
+              0.05263157894736842
+            ]
+          },
+          "refusal_rate": {
+            "rate": 0.045112781954887216,
+            "ci95": [
+              -0.007575757575757569,
+              0.09677419354838707
+            ]
+          },
+          "unanswerable_abstention": {
+            "rate": null,
+            "ci95": null
+          },
+          "always_abstain_score": {
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "any_page_at_5": {
+            "rate": -0.015037593984962405,
+            "ci95": [
+              -0.06522929228816256,
+              0.03125
+            ]
+          },
+          "all_pages_at_5": {
+            "rate": -0.022556390977443608,
+            "ci95": [
+              -0.08730882864094545,
+              0.044452736318407925
+            ]
+          }
+        },
+        "Table": {
+          "benchmark_score": {
+            "rate": 0.0,
+            "ci95": [
+              -0.06818667443667446,
+              0.07000438596491226
+            ]
+          },
+          "benchmark_f1": {
+            "rate": 0.007652596416641344,
+            "ci95": [
+              -0.07281678932280765,
+              0.09193598556281407
+            ]
+          },
+          "answerable_score": {
+            "rate": 0.0,
+            "ci95": [
+              -0.06818667443667446,
+              0.07000438596491226
+            ]
+          },
+          "answerable_full_credit": {
+            "rate": 0.0,
+            "ci95": [
+              -0.06818667443667446,
+              0.07000438596491226
+            ]
+          },
+          "refusal_rate": {
+            "rate": 0.06422018348623854,
+            "ci95": [
+              -0.009092994161801505,
+              0.1308758785819107
+            ]
+          },
+          "unanswerable_abstention": {
+            "rate": null,
+            "ci95": null
+          },
+          "always_abstain_score": {
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "any_page_at_5": {
+            "rate": -0.03669724770642202,
+            "ci95": [
+              -0.125,
+              0.049506996154160904
+            ]
+          },
+          "all_pages_at_5": {
+            "rate": 0.01834862385321101,
+            "ci95": [
+              -0.07344642548035313,
+              0.10435817805383019
+            ]
+          }
+        },
+        "Chart": {
+          "benchmark_score": {
+            "rate": -0.009845288326300994,
+            "ci95": [
+              -0.06729472580161823,
+              0.04225712461905936
+            ]
+          },
+          "benchmark_f1": {
+            "rate": -0.007049663299663306,
+            "ci95": [
+              -0.07659772031148468,
+              0.05701447647352771
+            ]
+          },
+          "answerable_score": {
+            "rate": -0.009845288326300994,
+            "ci95": [
+              -0.06729472580161823,
+              0.04225712461905936
+            ]
+          },
+          "answerable_full_credit": {
+            "rate": 0.0,
+            "ci95": [
+              -0.05129870129870131,
+              0.05064913988964615
+            ]
+          },
+          "refusal_rate": {
+            "rate": 0.05063291139240511,
+            "ci95": [
+              -0.01428571428571429,
+              0.11764705882352938
+            ]
+          },
+          "unanswerable_abstention": {
+            "rate": null,
+            "ci95": null
+          },
+          "always_abstain_score": {
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "any_page_at_5": {
+            "rate": -0.03797468354430378,
+            "ci95": [
+              -0.1285924369747899,
+              0.04599037690457095
+            ]
+          },
+          "all_pages_at_5": {
+            "rate": -0.025316455696202556,
+            "ci95": [
+              -0.07594936708860761,
+              0.02198412698412698
+            ]
+          }
+        },
+        "Figure": {
+          "benchmark_score": {
+            "rate": 0.0,
+            "ci95": [
+              -0.03361344537815125,
+              0.03419540229885055
+            ]
+          },
+          "benchmark_f1": {
+            "rate": 0.0,
+            "ci95": [
+              -0.04197008469098191,
+              0.04238089178695945
+            ]
+          },
+          "answerable_score": {
+            "rate": 0.0,
+            "ci95": [
+              -0.03361344537815125,
+              0.03419540229885055
+            ]
+          },
+          "answerable_full_credit": {
+            "rate": 0.0,
+            "ci95": [
+              -0.03361344537815125,
+              0.034195402298850534
+            ]
+          },
+          "refusal_rate": {
+            "rate": -0.008620689655172431,
+            "ci95": [
+              -0.079646017699115,
+              0.06603773584905659
+            ]
+          },
+          "unanswerable_abstention": {
+            "rate": null,
+            "ci95": null
+          },
+          "always_abstain_score": {
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "any_page_at_5": {
+            "rate": -0.051724137931034475,
+            "ci95": [
+              -0.13000203252032522,
+              0.019281914893616785
+            ]
+          },
+          "all_pages_at_5": {
+            "rate": -0.07758620689655171,
+            "ci95": [
+              -0.14851485148514848,
+              -0.008545197740112975
+            ]
+          }
+        },
+        "Generalized-text (Layout)": {
+          "benchmark_score": {
+            "rate": -0.05000000000000002,
+            "ci95": [
+              -0.1044776119402985,
+              0.0
+            ]
+          },
+          "benchmark_f1": {
+            "rate": -0.04675324675324674,
+            "ci95": [
+              -0.11289738820429358,
+              0.009908476441104633
+            ]
+          },
+          "answerable_score": {
+            "rate": -0.05000000000000002,
+            "ci95": [
+              -0.1044776119402985,
+              0.0
+            ]
+          },
+          "answerable_full_credit": {
+            "rate": -0.05000000000000002,
+            "ci95": [
+              -0.1044776119402985,
+              0.0
+            ]
+          },
+          "refusal_rate": {
+            "rate": 0.09999999999999998,
+            "ci95": [
+              0.033333333333333326,
+              0.17913506239295313
+            ]
+          },
+          "unanswerable_abstention": {
+            "rate": null,
+            "ci95": null
+          },
+          "always_abstain_score": {
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "any_page_at_5": {
+            "rate": -0.04999999999999993,
+            "ci95": [
+              -0.14516862170087985,
+              0.04763824884792621
+            ]
+          },
+          "all_pages_at_5": {
+            "rate": -0.04999999999999999,
+            "ci95": [
+              -0.1343283582089552,
+              0.035103383458646525
+            ]
+          }
+        }
+      },
+      "paired_change": {
+        "benchmark_score": {
+          "rate": -0.005021971123666036,
+          "ci95": [
+            -0.0344955196008752,
+            0.026126213299075492
+          ]
+        },
+        "benchmark_f1": {
+          "rate": -0.0026589539400098394,
+          "ci95": [
+            -0.039456449827075864,
+            0.034635704084376745
+          ]
+        },
+        "answerable_score": {
+          "rate": -0.005021971123666036,
+          "ci95": [
+            -0.0344955196008752,
+            0.026126213299075492
+          ]
+        },
+        "answerable_full_credit": {
+          "rate": -0.0028248587570621486,
+          "ci95": [
+            -0.03245319188046534,
+            0.028169014084507032
+          ]
+        },
+        "refusal_rate": {
+          "rate": 0.02542372881355931,
+          "ci95": [
+            -0.01153073827307784,
+            0.06146031876437721
+          ]
+        },
+        "unanswerable_abstention": {
+          "rate": null,
+          "ci95": null
+        },
+        "always_abstain_score": {
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "any_page_at_5": {
+          "rate": -0.03672316384180785,
+          "ci95": [
+            -0.07558139534883723,
+            0.0028015149721860454
+          ]
+        },
+        "all_pages_at_5": {
+          "rate": -0.031073446327683607,
+          "ci95": [
+            -0.06887289826161302,
+            0.008023011949205091
+          ]
+        }
+      },
+      "score_gained": 14,
+      "score_lost": 16,
+      "any_gold_gained": 16,
+      "any_gold_lost": 29,
+      "all_gold_gained": 16,
+      "all_gold_lost": 27,
+      "subqueries_per_question": {
+        "3": 321,
+        "2": 28,
+        "invalid": 5
+      },
+      "wall_seconds": 357.6930413999944,
+      "unchanged_contexts": 20
+    }
+  },
+  "requests": 4044,
+  "usage": {
+    "prompt_tokens": {
+      "reported_sum": 11519053,
+      "unreported": 0
+    },
+    "completion_tokens": {
+      "reported_sum": 132233,
+      "unreported": 0
+    },
+    "cost": {
+      "reported_sum": 0.890375575,
+      "unreported": 0
+    }
+  },
+  "stage_usage": {
+    "baseline-answers": {
+      "prompt_tokens": {
+        "reported_sum": 3100478,
+        "unreported": 0
+      },
+      "completion_tokens": {
+        "reported_sum": 34293,
+        "unreported": 0
+      },
+      "cost": {
+        "reported_sum": 0.23939445,
+        "unreported": 0
+      }
+    },
+    "baseline-extractions": {
+      "prompt_tokens": {
+        "reported_sum": 879369,
+        "unreported": 0
+      },
+      "completion_tokens": {
+        "reported_sum": 19019,
+        "unreported": 0
+      },
+      "cost": {
+        "reported_sum": 0.069756475,
+        "unreported": 0
+      }
+    },
+    "decomposed-answers": {
+      "prompt_tokens": {
+        "reported_sum": 1015336,
+        "unreported": 0
+      },
+      "completion_tokens": {
+        "reported_sum": 11176,
+        "unreported": 0
+      },
+      "cost": {
+        "reported_sum": 0.0783854,
+        "unreported": 0
+      }
+    },
+    "decomposed-extractions": {
+      "prompt_tokens": {
+        "reported_sum": 279788,
+        "unreported": 0
+      },
+      "completion_tokens": {
+        "reported_sum": 5802,
+        "unreported": 0
+      },
+      "cost": {
+        "reported_sum": 0.0221445,
+        "unreported": 0
+      }
+    },
+    "decomposed-subqueries": {
+      "prompt_tokens": {
+        "reported_sum": 43866,
+        "unreported": 0
+      },
+      "completion_tokens": {
+        "reported_sum": 40230,
+        "unreported": 0
+      },
+      "cost": {
+        "reported_sum": 0.01133595,
+        "unreported": 0
+      }
+    },
+    "vision-answers": {
+      "prompt_tokens": {
+        "reported_sum": 5817356,
+        "unreported": 0
+      },
+      "completion_tokens": {
+        "reported_sum": 13773,
+        "unreported": 0
+      },
+      "cost": {
+        "reported_sum": 0.4390563,
+        "unreported": 0
+      }
+    },
+    "vision-extractions": {
+      "prompt_tokens": {
+        "reported_sum": 382860,
+        "unreported": 0
+      },
+      "completion_tokens": {
+        "reported_sum": 7940,
+        "unreported": 0
+      },
+      "cost": {
+        "reported_sum": 0.0303025,
+        "unreported": 0
+      }
+    }
+  },
+  "stages": {
+    "baseline-answers": {
+      "status": "completed",
+      "planned_requests": 1052,
+      "estimates_usd": [
+        1.01481895
+      ],
+      "wall_seconds": 250.35827689999132
+    },
+    "baseline-extractions": {
+      "status": "completed",
+      "planned_requests": 1052,
+      "estimates_usd": [
+        0.39053604999999997
+      ],
+      "wall_seconds": 152.80397099998663
+    },
+    "decomposed-answers": {
+      "status": "completed",
+      "planned_requests": 334,
+      "estimates_usd": [
+        0.32902775
+      ],
+      "wall_seconds": 87.21451319998596
+    },
+    "decomposed-extractions": {
+      "status": "completed",
+      "planned_requests": 334,
+      "estimates_usd": [
+        0.124200725
+      ],
+      "wall_seconds": 41.85636500001419
+    },
+    "decomposed-subqueries": {
+      "status": "completed",
+      "planned_requests": 354,
+      "estimates_usd": [
+        0.047322674999999995
+      ],
+      "wall_seconds": 150.36995960000786
+    },
+    "vision-answers": {
+      "status": "completed",
+      "planned_requests": 459,
+      "estimates_usd": [
+        2.1026168999999997,
+        0.19438279999999997
+      ],
+      "wall_seconds": 54.98942779999925,
+      "unconfirmed_source_rows": [
+        898
+      ],
+      "unconfirmed_cost_upper_bound_usd": 0.03,
+      "previous_checkpoint_span_seconds": 514.002760887146,
+      "previous_first_checkpoint_utc": "2026-11-29T00:33:53.869605+00:00",
+      "previous_last_checkpoint_utc": "2026-11-29T00:42:27.872366+00:00",
+      "unconfirmed_context_token_cap": 256000
+    },
+    "vision-extractions": {
+      "status": "completed",
+      "planned_requests": 459,
+      "estimates_usd": [
+        0.17024377499999999
+      ],
+      "wall_seconds": 63.15168470001663
+    }
+  },
+  "cost_usd": 0.890375575,
+  "unconfirmed_cost_upper_bound_usd": 0.03,
+  "input_sha256": {
+    "baseline-answers.jsonl": "d9a3b28a7df5956758b9cf42cbd4acc0d7569dda7cf350962520db9eda2fa711",
+    "baseline-answers.stage.json": "2a51406e9be3eca04ae0fcaf24d749dfa968fa542a95563bbc792a8928c7c334",
+    "baseline-extractions.jsonl": "3cc9358a0abdfd7af89329a9fc9fededb45aa989d72534e15ef8b40b9abe5d8b",
+    "baseline-extractions.stage.json": "b4b48e4da9405317b17517ec086d0ede1f8708fdeda5028e0adf6caa2505411c",
+    "baseline-retrieval.jsonl": "c0063d73fde06572c9e38f1bd961e0cc9443f02ca5c69995e613c70a5c8e3561",
+    "baseline.run.json": "627b7e25da798d555f945e74b13d4f24a261aa78c5860af64ad00bfbd5b35dca",
+    "decomposed-answers.jsonl": "57f2f09d412cfea773bbc5b20c1c5052ad7ecadc6008a0f249e88b62cf4d198c",
+    "decomposed-answers.stage.json": "903961c1c451f414d21a2f9c163649c8d5516c0f6ef0fc64f9d35558b11d0ef1",
+    "decomposed-extractions.jsonl": "10b2890f7a56b124eefdd7d817176583e126c97a1b2eb93b29651eafdedf1ca5",
+    "decomposed-extractions.stage.json": "bf43ccbf9389b60341125dcb0a7f2b060e9fbbb2d577a206d6df3ee46fb763e9",
+    "decomposed-retrieval.jsonl": "82f33dd2472c02ea01b29a32a34acf157d143ea1d3bb95d22065f44bc4f3d0f3",
+    "decomposed-subqueries.jsonl": "dd337c8466525f8dfa603a0676698c76aed80a1ffb1a891e4b55623e37ad5a28",
+    "decomposed-subqueries.stage.json": "0900244a4bfa319c50b9d8e3fd668dd7b30029367a35c358e2718a17b12fd936",
+    "decomposed.run.json": "8cebe407d9d2cda2299969ceaaec70b58f6a27d5bbf3f15e50ecda1dbdf2d8ba",
+    "vision-answers.jsonl": "38301cb350e71e10082d4c8ba112477de175ab7c0ed58064894371de12075480",
+    "vision-answers.stage.json": "b2b2127a478c078f132d30886de2b2b5d4488414adeaddbcf06699fe0af6eb68",
+    "vision-extractions.jsonl": "8da33fda736af0cfff68e59693178d7b7f07db5ecf7e9f996931f396711dc680",
+    "vision-extractions.stage.json": "e5aae9255b00e872058289e2c06ce4114bb7a2d68c8b9b5e6f2137fe7cefdc92",
+    "vision-retrieval.jsonl": "fec430925fd67c66cb93770d0145916aedb5697d339bcac7ba83f208015dbc4b",
+    "vision.run.json": "027c60542b063c5149f20f67664a5e033b92806da73aa4135ab313f37affb6b4"
+  },
+  "routing": {
+    "mistralai/mistral-small-3.2-24b-instruct / Venice": 4044
+  },
+  "audit_source_rows": {
+    "error_sample": [
+      6,
+      12,
+      36,
+      62,
+      63,
+      80,
+      92,
+      133,
+      142,
+      180,
+      222,
+      232,
+      234,
+      236,
+      238,
+      272,
+      278,
+      280,
+      295,
+      302,
+      333,
+      351,
+      377,
+      385,
+      394,
+      395,
+      428,
+      433,
+      444,
+      447,
+      508,
+      517,
+      542,
+      565,
+      582,
+      587,
+      598,
+      622,
+      624,
+      637,
+      650,
+      673,
+      718,
+      723,
+      731,
+      745,
+      770,
+      800,
+      806,
+      843,
+      876,
+      890,
+      931,
+      935,
+      937,
+      991,
+      997,
+      1000,
+      1009,
+      1035
+    ],
+    "extraction_labels": [
+      55,
+      98,
+      109,
+      177,
+      182,
+      218,
+      220,
+      252,
+      288,
+      298,
+      352,
+      373,
+      411,
+      426,
+      434,
+      456,
+      485,
+      518,
+      526,
+      535,
+      551,
+      566,
+      576,
+      586,
+      688,
+      689,
+      719,
+      738,
+      783,
+      808,
+      824,
+      825,
+      828,
+      851,
+      872,
+      873,
+      899,
+      903,
+      953,
+      976
+    ]
+  },
+  "audit": {
+    "error_counts": {
+      "extraction or formatting": 4,
+      "needs visual evidence": 12,
+      "other": 11,
+      "reasoning or arithmetic": 5,
+      "retrieval miss": 26,
+      "wrong refusal": 2
+    },
+    "extraction_sheet_size": 40
+  }
+}

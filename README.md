@@ -39,13 +39,35 @@ Retrieval was evaluated on the [MMLongBench-Doc](https://github.com/mayubo2333/M
 
 OCR recovery and OpenAI embeddings raised whole-library hit@5 from 41.9% to 60.9%. OCR raised the number of pages with indexed text from 4,911 to 6,510 of 6,529.
 
-These figures measure retrieval of annotated evidence pages, not the accuracy of generated answers. The method, all six scope/method results and the limits of the evaluation are in [docs/EVALUATION.md](docs/EVALUATION.md). Per-run summaries, per-document metrics and per-question results are in [reports/corpus-audit-v1](reports/corpus-audit-v1/), [reports/corpus-audit-ocr-v1](reports/corpus-audit-ocr-v1/) and [reports/corpus-audit-openai-v1](reports/corpus-audit-openai-v1/).
+These figures measure retrieval of annotated evidence pages, not the accuracy of generated answers; answer accuracy is measured separately below. The method, all six scope/method results and the limits of the evaluation are in [docs/EVALUATION.md](docs/EVALUATION.md). Per-run summaries, per-document metrics and per-question results are in [reports/corpus-audit-v1](reports/corpus-audit-v1/), [reports/corpus-audit-ocr-v1](reports/corpus-audit-ocr-v1/) and [reports/corpus-audit-openai-v1](reports/corpus-audit-openai-v1/).
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/verify_reported_metrics.py
 ```
 
-This recomputes every figure above from the per-question results. The benchmark PDFs and question text are not redistributed here; `python -m evidence_lab download` fetches them for a full re-run.
+This recomputes every retrieval figure above from the per-question results.
+
+### Answer evaluation
+
+Answers were evaluated on 1,052 MMLongBench-Doc questions, each asked within its named PDF, with Mistral Small 3.2 reading the five highest-ranked pages.
+
+| Measure | Result |
+|---|---:|
+| Overall benchmark score, text only | 30.8% (1,052 questions) |
+| Answerable questions with full credit | 25.1% (210/837) |
+| Unanswerable questions correctly declined | 43.3% (93/215) |
+| Chart and figure questions, text only | 19.5% mean score (459 questions) |
+| Same questions with images of the same five pages added | 32.5% mean score |
+
+Abstention is the weak point: the model answered 111 of the 215 unanswerable questions. Splitting multi-page questions into model-written subqueries did not help. The method, confidence intervals, cost, a 60-question error review and the limits are in [docs/E2E_EVALUATION.md](docs/E2E_EVALUATION.md); the recorded model responses and per-question scores are in [reports/e2e-answer-v2](reports/e2e-answer-v2/).
+
+```powershell
+.\.venv\Scripts\python.exe -m evidence_lab.e2e_round2 verify
+```
+
+This recomputes the answer metrics offline from the recorded responses, with no model calls.
+
+The benchmark PDFs are not redistributed here; `python -m evidence_lab download` fetches them for a full re-run. The answer-evaluation records include MMLongBench-Doc question text and reference answers, redistributed under its [Apache-2.0 licence](docs/third-party/MMLongBench-Doc-LICENSE.txt).
 
 ## Development
 
@@ -54,7 +76,7 @@ This recomputes every figure above from the per-question results. The benchmark 
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-The test suite has 221 tests and runs without the benchmark, model downloads or network access.
+The test suite has 244 tests and runs without the benchmark, model downloads or network access.
 
 The source includes document-ingestion, retrieval, citation and evaluation utilities. Local documents, indexes, caches, credentials and experiment outputs other than the evaluation reports above are excluded from the repository.
 

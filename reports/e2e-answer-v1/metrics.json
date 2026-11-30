@@ -1,0 +1,187 @@
+{
+  "retrieval": {
+    "all_multi": {
+      "questions": 354,
+      "split": 70,
+      "changed_top_five": 70,
+      "all_pages_at_5": {
+        "baseline": 78,
+        "decomposed": 78,
+        "gained": 5,
+        "lost": 5
+      },
+      "any_page_at_5": {
+        "baseline": 192,
+        "decomposed": 188,
+        "gained": 0,
+        "lost": 4
+      }
+    },
+    "multi_2_to_5": {
+      "questions": 319,
+      "split": 69,
+      "changed_top_five": 69,
+      "all_pages_at_5": {
+        "baseline": 78,
+        "decomposed": 78,
+        "gained": 5,
+        "lost": 5
+      },
+      "any_page_at_5": {
+        "baseline": 185,
+        "decomposed": 182,
+        "gained": 0,
+        "lost": 3
+      }
+    },
+    "multi_over_5": {
+      "questions": 35,
+      "split": 1,
+      "changed_top_five": 1,
+      "all_pages_at_5": {
+        "baseline": 0,
+        "decomposed": 0,
+        "gained": 0,
+        "lost": 0
+      },
+      "any_page_at_5": {
+        "baseline": 7,
+        "decomposed": 6,
+        "gained": 0,
+        "lost": 1
+      }
+    }
+  },
+  "answer": {
+    "baseline": {
+      "questions": 48,
+      "mean_benchmark_score": 0.3333333333333333,
+      "answerable_mean_benchmark_score": 0.1111111111111111,
+      "by_stratum": {
+        "single": {
+          "questions": 12,
+          "mean_benchmark_score": 0.25,
+          "status_counts": {
+            "answered": 7,
+            "abstained": 5
+          }
+        },
+        "multi": {
+          "questions": 24,
+          "mean_benchmark_score": 0.041666666666666664,
+          "status_counts": {
+            "abstained": 16,
+            "answered": 8
+          }
+        },
+        "multi_2_to_5": {
+          "questions": 20,
+          "mean_benchmark_score": 0.05,
+          "status_counts": {
+            "answered": 8,
+            "abstained": 12
+          }
+        },
+        "multi_over_5": {
+          "questions": 4,
+          "mean_benchmark_score": 0.0,
+          "status_counts": {
+            "abstained": 4
+          }
+        },
+        "unanswerable": {
+          "questions": 12,
+          "mean_benchmark_score": 1.0,
+          "status_counts": {
+            "abstained": 12
+          }
+        }
+      },
+      "latency_ms": {
+        "p50": 1570.9057999774814,
+        "p95": 2647.577600000659
+      }
+    },
+    "decomposed": {
+      "questions": 48,
+      "mean_benchmark_score": 0.3333333333333333,
+      "answerable_mean_benchmark_score": 0.1111111111111111,
+      "by_stratum": {
+        "single": {
+          "questions": 12,
+          "mean_benchmark_score": 0.25,
+          "status_counts": {
+            "answered": 7,
+            "abstained": 5
+          }
+        },
+        "multi": {
+          "questions": 24,
+          "mean_benchmark_score": 0.041666666666666664,
+          "status_counts": {
+            "abstained": 16,
+            "answered": 8
+          }
+        },
+        "multi_2_to_5": {
+          "questions": 20,
+          "mean_benchmark_score": 0.05,
+          "status_counts": {
+            "answered": 8,
+            "abstained": 12
+          }
+        },
+        "multi_over_5": {
+          "questions": 4,
+          "mean_benchmark_score": 0.0,
+          "status_counts": {
+            "abstained": 4
+          }
+        },
+        "unanswerable": {
+          "questions": 12,
+          "mean_benchmark_score": 1.0,
+          "status_counts": {
+            "abstained": 12
+          }
+        }
+      },
+      "latency_ms": {
+        "p50": 1602.3181999917142,
+        "p95": 2647.6544000033755
+      }
+    }
+  },
+  "paired_answer": {
+    "changed_contexts": 11,
+    "higher_score": 0,
+    "lower_score": 0,
+    "tied_score": 48
+  },
+  "requests": 59,
+  "usage": {
+    "prompt_tokens": {
+      "reported_sum": 101786,
+      "unreported": 0
+    },
+    "completion_tokens": {
+      "reported_sum": 1359,
+      "unreported": 0
+    },
+    "cost": {
+      "reported_sum": 0.00790575,
+      "unreported": 0
+    }
+  },
+  "routing": [
+    {
+      "model": "mistralai/mistral-small-3.2-24b-instruct",
+      "provider": "Venice",
+      "requests": 59
+    }
+  ],
+  "retrieval_wall_seconds": 144.53549969999585,
+  "generation_wall_seconds": 82.3753674000036,
+  "run_wall_seconds": 232.94532400000026,
+  "preflight_cost_upper_bound_usd": 0.08358
+}
