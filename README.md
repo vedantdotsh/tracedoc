@@ -63,9 +63,10 @@ Abstention is the weak point: the model answered 111 of the 215 unanswerable que
 
 ```powershell
 .\.venv\Scripts\python.exe -m evidence_lab.e2e_round2 verify
+.\.venv\Scripts\python.exe -m evidence_lab.e2e_round2 citations
 ```
 
-This recomputes the answer metrics offline from the recorded responses, with no model calls.
+Both commands run offline. `verify` checks the saved scores. `citations` reports [page overlap](docs/E2E_EVALUATION.md#which-pages-did-the-model-cite): in the text baseline, 53 of 453 valid answers with an annotated page in the top five cited none of those pages. Twelve still earned full answer credit. The `full_credit_review` list pairs their citations with the annotated pages. [Reviewing the original PDFs](docs/E2E_EVALUATION.md#review-of-the-12-baseline-cases) showed why missing overlap is not proof of a bad citation.
 
 The benchmark PDFs are not redistributed here; `python -m evidence_lab download` fetches them for a full re-run. The answer-evaluation records include MMLongBench-Doc question text and reference answers, redistributed under its [Apache-2.0 licence](docs/third-party/MMLongBench-Doc-LICENSE.txt).
 
@@ -76,7 +77,7 @@ The benchmark PDFs are not redistributed here; `python -m evidence_lab download`
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-The test suite has 244 tests and runs without the benchmark, model downloads or network access.
+The test suite runs without downloading the benchmark or models and needs no network access.
 
 The source includes document-ingestion, retrieval, citation and evaluation utilities. Local documents, indexes, caches, credentials and experiment outputs other than the evaluation reports above are excluded from the repository.
 

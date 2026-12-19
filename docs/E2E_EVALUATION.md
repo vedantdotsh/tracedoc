@@ -69,6 +69,45 @@ Mistral proposes up to three self-contained search queries. Reciprocal rank fusi
 
 Full coverage was gained on 16 questions and lost on 27. The answer score was higher on 14 questions and lower on 16. The counts and intervals describe this single decomposition prompt, ranking formula and model. The prompt has a flaw that weakens the test: it gave the model the PDF's file name, and 321 of the 349 valid subquery sets repeat that file name inside a query, which shifts the BM25 ranking. A fair retest would leave the file name out. [Subqueries](../reports/e2e-answer-v2/decomposed-subqueries.jsonl) [Ranked pages](../reports/e2e-answer-v2/decomposed-retrieval.jsonl) [Replay metrics](../reports/e2e-answer-v2/metrics.json)
 
+## Which pages did the model cite?
+
+Run `python -m evidence_lab.e2e_round2 citations` to print the counts and `missed_source_rows` as JSON without model calls or changes to `metrics.json`. The diagnostic uses valid, non-abstaining first-stage responses on questions with annotated evidence. In the baseline, 837 answerable questions minus 228 refusals and 83 invalid responses leave 526 answers. Of these, 73 had no annotated page available and 453 had at least one.
+
+| Saved run | Valid answers | Retrieved any annotated page | Cited any | Cited all | Retrieved some but cited none | Of those, full credit |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Text baseline | 526 | 453 | 400 | 282 | 53 | 12 |
+| Images, chart or figure questions | 366 | 296 | 271 | 183 | 25 | 7 |
+| Subqueries, multi-page questions | 190 | 170 | 149 | 32 | 21 | 3 |
+
+Source IDs refer to rank, not physical page number. For example, on baseline `source_row` 130, the [retrieved pages](../reports/e2e-answer-v2/baseline-retrieval.jsonl) were 8, 15, 9, 7 and 14. The annotated page was 7 (`S4`). The [answer](../reports/e2e-answer-v2/baseline-answers.jsonl) cited `S1` (page 8), but its extracted answer earned full credit.
+
+Repeated citations count once. “Cited all” requires every annotated page, even if some were never retrieved. The subquery run reuses baseline responses for identical ranked contexts. These runs cover different question sets; do not compare the counts as a treatment effect. Page overlap alone cannot establish that the text supports an answer or that an unannotated page is wrong.
+
+### Review of the 12 baseline cases
+
+Each run's `full_credit_review` lists `source_row`, `doc_id`, `gold_pages`, `retrieved_gold_pages` and `cited_pages` for answers that earned full credit but cited none of the available annotated pages. The command reconstructs these page pairs from the saved run. It does not grade the citations.
+
+A separate check of the original PDFs covered all 12 such text-baseline cases. **Seven** cited pages or page sets supported the reference result, **three** gave partial evidence and **two** did not establish the answer. Page numbers below count physical PDF pages starting at 1. Support refers to the reference result; a question itself can still contain an error.
+
+| Source row | Annotated | Cited | Support | What the cited page establishes |
+| ---: | --- | --- | --- | --- |
+| 66 | 12, 13 | 3 | Yes | The overview devotes more words to Evolutionary Question Generation than to the first two steps combined. Only annotated page 12 was retrieved. |
+| 130 | 7 | 8 | Yes | The table records the last severe shock on April 5, 1884 at 10:45 a.m. Page 7 introduces the table; the image on page 8 retains the a.m. ditto marks. |
+| 200 | 33 | 72 | No | The index points to page 33 but gives no diagram count. Page 33 shows one scrolling diagram and two for pinching. |
+| 353 | 19 | 21 | Yes | The chart confirms 19% expected increased EU influence. The respondents were US adults, not EU residents as the question suggests. |
+| 373 | 20 | 19 | Partial | Proposed dividends for 2002 and 2003 differ by 155.98. The question asks about 2002 and 2001; neither this nor page 20's paid dividends establishes that comparison. |
+| 518 | 17 | 18 | Partial | The text places the count on the right, but not the percentage. The image on page 17 shows both. |
+| 543 | 131 | 129 | Partial | Figure 99 identifies the pictured person as Ukrainian. It cannot alone tie the photograph to the requested Figure 101 thumbnail. |
+| 679 | 3–5 | 22 | No | Four compulsory modules are not the four requirement areas. The matching count is coincidental. Page 3 was not retrieved. |
+| 815 | 13 | 12 | Yes | The text says 31% of supporters cite effectiveness, independently of the chart on page 13. |
+| 919 | 6 | 10 | Yes | The two rates are 78% and 82%, a difference of four percentage points. |
+| 968 | 2 | 7, 6 | Yes | Each cited page independently identifies six steps or sequential subskills. |
+| 1054 | 52 | 71 | Yes | Consolidated 2017 depreciation of $8,831 million agrees with the rounded $8.8 billion on page 52. |
+
+The offline `citations` command groups the reviewed row IDs under `baseline.manual_support`. Start with rows 200 and 679 for examples where a correct number hides a citation problem. The report omits these labels if the answer, extraction or retrieval inputs change, or if the selected rows differ. No other run inherits them.
+
+These judgments apply only to this selected subset and do not change the benchmark scores. The saved records contain message hashes rather than prompt payloads, so inspecting the PDF cannot establish which text, OCR or images reached the model. Rechecking the judgments requires the original PDFs, which are not included here.
+
 ## Cost and latency
 
 The ledger contains 4,044 recorded requests and reports 11,519,053 input tokens, 132,233 output tokens and **$0.890375575** in charges. One interrupted vision request has no saved response or billing receipt. It was retried and the run reserved $0.03 for possible billing of the interrupted request.
@@ -114,6 +153,7 @@ python -m pip install -e ".[dev,retrieval]"
 python -m pytest -q
 python -m evidence_lab.e2e_eval verify
 python -m evidence_lab.e2e_round2 verify
+python -m evidence_lab.e2e_round2 citations
 ```
 
 Build a fresh OCR index and record the local BGE weights on a new checkout.

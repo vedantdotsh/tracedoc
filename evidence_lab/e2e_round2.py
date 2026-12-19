@@ -159,24 +159,42 @@ def read_subqueries(response):
         return None
 
 
-def read_answer(response, page_count):
+def _parse_answer(response, page_count):
     try:
         result = json.loads(content_of(response))
         answer, citations, abstained = (result[key] for key in ("answer", "citations", "abstained"))
-        known = {f"S{i}" for i in range(1, page_count + 1)}
+        known = {f"S{rank}" for rank in range(1, page_count + 1)}
         if type(abstained) is not bool or not isinstance(citations, list) or not set(citations) <= known:
-            return "invalid", None
+            return "invalid", None, None
         if abstained:
             if not citations and isinstance(answer, str) and answer.strip().casefold() == "not answerable":
-                return "abstained", "Not answerable"
-        elif citations and (
-            isinstance(answer, str) and answer.strip() and answer.strip().casefold() != "not answerable"
-            or isinstance(answer, list) and answer and all(isinstance(x, str) and x.strip() for x in answer)
-        ):
-            return "answered", answer
+                return "abstained", "Not answerable", None
+        elif citations:
+            values = answer if isinstance(answer, list) else [answer]
+            if not values or not all(isinstance(value, str) and value.strip() for value in values):
+                return "invalid", None, None
+            if any(value.strip().casefold() != "not answerable" for value in values):
+                return "answered", answer, citations
     except (ValueError, TypeError, KeyError):
         pass
-    return "invalid", None
+    return "invalid", None, None
+
+
+def read_answer(response, page_count):
+    status, answer, _ = _parse_answer(response, page_count)
+    return status, answer
+
+
+def _ordered_cited_pages(response, pages):
+    _, _, citations = _parse_answer(response, len(pages))
+    if citations is None:
+        return None
+    return list(dict.fromkeys(pages[int(source[1:]) - 1] for source in citations))
+
+
+def cited_pages(response, pages):
+    cited = _ordered_cited_pages(response, pages)
+    return None if cited is None else set(cited)
 
 
 def extraction_messages(row, response, prompt):
@@ -413,20 +431,65 @@ def run_live(root, output, phase, allow_paid):
     })
 
 
+def valid_pages(pages):
+    return (isinstance(pages, list) and all(type(page) is int and page > 0 for page in pages)
+            and len(pages) == len(set(pages)))
+
+
 def validate_rankings(rankings):
     for row in rankings.values():
         pages = row["pages"]
-        if len(pages) > PAGE_LIMIT or len(pages) != len(set(pages)) or any(
-            type(page) is not int or page < 1 for page in pages
-        ):
+        if not valid_pages(pages) or len(pages) > PAGE_LIMIT:
             raise ValueError(f"Invalid page budget at row {row['source_row']}")
+        if not valid_pages(row.get("gold_pages")):
+            raise ValueError(f"Invalid gold pages at row {row['source_row']}")
 
 
-def replay(folder):
+def input_hashes(folder):
+    return {
+        path.name: hashlib.sha256(v1.read_json(path).encode("utf-8")).hexdigest()
+        for path in sorted(folder.iterdir())
+        if path.name.startswith(("baseline", "vision", "decomposed"))
+        and (path.suffix == ".jsonl" or path.name.endswith((".run.json", ".stage.json")))
+    }
+
+
+# Original PDF judgments in docs/E2E_EVALUATION.md. Row numbers alone
+# cannot identify the answer or the page order in a different experiment.
+REVIEW_INPUTS = {
+    "baseline-answers.jsonl": "d9a3b28a7df5956758b9cf42cbd4acc0d7569dda7cf350962520db9eda2fa711",
+    "baseline-extractions.jsonl": "3cc9358a0abdfd7af89329a9fc9fededb45aa989d72534e15ef8b40b9abe5d8b",
+    "baseline-retrieval.jsonl": "c0063d73fde06572c9e38f1bd961e0cc9443f02ca5c69995e613c70a5c8e3561",
+}
+
+
+def manual_support(baseline, hashes):
+    if any(hashes.get(name) != digest for name, digest in REVIEW_INPUTS.items()):
+        return None
+    reviewed = {
+        "supported": [66, 130, 353, 815, 919, 968, 1054],
+        "partial": [373, 518, 543],
+        "unsupported": [200, 679],
+    }
+    ids = sorted(row for group in reviewed.values() for row in group)
+    if ids != [item["source_row"] for item in baseline["full_credit_review"]]:
+        return None
+    return reviewed
+
+
+def citation_report(folder):
+    report = replay(folder, citations_only=True)
+    support = manual_support(report["baseline"], input_hashes(folder))
+    if support is not None:
+        report["baseline"]["manual_support"] = support
+    return report
+
+
+def replay(folder, *, citations_only=False):
     original = metrics.row_index(folder / "baseline-retrieval.jsonl")
+    validate_rankings(original)
     if len(original) != 1052 or len(cohort(original.values(), "decomposed")) != 354:
         raise ValueError("Saved baseline does not contain the eligible benchmark")
-    validate_rankings(original)
     if any(bool(row["gold_pages"]) == (row["reference"] == "Not answerable")
            for row in original.values()):
         raise ValueError("Gold pages and answerability disagree")
@@ -466,7 +529,10 @@ def replay(folder):
         outputs = metrics.phase_inputs(folder, phase, set(rows), reused=reused)
         if phase == "baseline":
             baseline_outputs = outputs
-        phases[phase] = phase_results(phase, rows, outputs, baseline_outputs, reused, evaluated)
+        phases[phase] = phase_results(phase, rows, outputs, baseline_outputs, reused, evaluated,
+                                      citations_only=citations_only)
+        if citations_only:
+            continue
         phases[phase]["wall_seconds"] = manifest["wall_seconds"]
         if phase == "decomposed":
             phases[phase]["unchanged_contexts"] = len(reused)
@@ -484,17 +550,17 @@ def replay(folder):
     reported_cost = spend(folder)
     reserved_cost = sum(stage.get("unconfirmed_cost_upper_bound_usd", 0) for stage in stages.values())
     check_budget(reported_cost + reserved_cost, 0)
+    if citations_only:
+        saved = folder / "metrics.json"
+        if saved.exists() and json.loads(v1.read_json(saved)).get("input_sha256") != input_hashes(folder):
+            raise ValueError("Run input hashes differ from saved metrics")
+        return phases
     return {
         "phases": phases, "requests": len(charged), "usage": v1.usage(charged),
         "stage_usage": {name: v1.usage(v1.read_rows(folder / f"{name}.jsonl")) for name in stages},
         "stages": stages, "cost_usd": reported_cost,
         "unconfirmed_cost_upper_bound_usd": reserved_cost,
-        "input_sha256": {
-            path.name: hashlib.sha256(v1.read_json(path).encode("utf-8")).hexdigest()
-            for path in sorted(folder.iterdir())
-            if path.name.startswith(("baseline", "vision", "decomposed"))
-            and (path.suffix == ".jsonl" or path.name.endswith((".run.json", ".stage.json")))
-        },
+        "input_sha256": input_hashes(folder),
         "routing": dict(sorted(Counter(
             f"{out['response'].get('model', '')} / {out['response'].get('provider', '')}" for out in charged
         ).items())),
@@ -536,7 +602,35 @@ def check_audits(folder, ids, evaluated, outputs):
     return audited
 
 
-def phase_results(phase, rows, outputs, baseline_outputs, reused, evaluated):
+def citation_counts(rows, result):
+    counts = {"answered": 0, "retrieved_any": 0, "cited_any": 0, "cited_all": 0,
+              "missed_available": 0, "full_credit_missed_available": 0, "missed_source_rows": [],
+              "full_credit_review": []}
+    for row_id, item in sorted(result.items()):
+        if not item["answerable"] or item["status"] != "answered":
+            continue
+        row = rows[row_id]
+        gold = set(row["gold_pages"])
+        cited = _ordered_cited_pages(item["response"], row["pages"])
+        counts["answered"] += 1
+        counts["retrieved_any"] += item["any_gold"]
+        if not gold.isdisjoint(cited):
+            counts["cited_any"] += 1
+            counts["cited_all"] += gold.issubset(cited)
+        elif item["any_gold"]:
+            counts["missed_available"] += 1
+            counts["missed_source_rows"].append(row_id)
+            if item["score"] == 1:
+                counts["full_credit_missed_available"] += 1
+                counts["full_credit_review"].append({
+                    "source_row": row_id, "doc_id": row["doc_id"], "gold_pages": row["gold_pages"],
+                    "retrieved_gold_pages": [page for page in row["pages"] if page in gold],
+                    "cited_pages": cited,
+                })
+    return counts
+
+
+def phase_results(phase, rows, outputs, baseline_outputs, reused, evaluated, *, citations_only=False):
     result = {}
     subquery_counts = Counter()
     for row_id, row in rows.items():
@@ -549,9 +643,14 @@ def phase_results(phase, rows, outputs, baseline_outputs, reused, evaluated):
             if parts != row["subqueries"]:
                 raise ValueError("Saved query parts do not match the model output")
             subquery_counts["invalid" if parts is None else str(len(parts))] += 1
-        result[row_id] = metrics.measure(row, source["answers"][row_id], source["extractions"][row_id],
+        answer = source["answers"][row_id]
+        result[row_id] = metrics.measure(row, answer, source["extractions"][row_id],
                                          read_answer, extract_prediction, setup_ms)
+        if citations_only:
+            result[row_id]["response"] = answer["response"]
     evaluated[phase] = result
+    if citations_only:
+        return citation_counts(rows, result)
     if phase == "baseline":
         return {"overall": metrics.summary(list(result.values())),
                 "breakdown": metrics.breakdown(list(rows.values()), list(result.values()))}
@@ -575,7 +674,7 @@ def main():
     run.add_argument("phase", choices=PHASES)
     run.add_argument("--output", type=Path, required=True)
     run.add_argument("--allow-paid", action="store_true")
-    for name in ("summarize", "verify"):
+    for name in ("summarize", "verify", "citations"):
         check = commands.add_parser(name)
         check.add_argument("--run", type=Path)
     args = parser.parse_args()
@@ -583,6 +682,9 @@ def main():
         run_live(args.root, args.output, args.phase, args.allow_paid)
     else:
         folder = args.run or args.root / REPORT
+        if args.command == "citations":
+            print(json.dumps(citation_report(folder), indent=2))
+            return
         metrics = replay(folder)
         if args.command == "summarize":
             corpus.write_json_atomic(folder / "metrics.json", metrics)
